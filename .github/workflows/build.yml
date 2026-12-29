@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install MinGW-w64 cross-compiler
         run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 mingw-w64-x86-64-dev
@@ -23,7 +23,7 @@ jobs:
         run: make win
 
       - name: Upload g502dpi.exe artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: g502dpi-windows-x64
           path: build/g502dpi.exe

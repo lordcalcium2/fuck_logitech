@@ -120,7 +120,7 @@ typedef struct {
     int             active_profile_idx;
     int             active_dpi_idx;
     uint8_t         feat_onboard;
-    char            status_msg[192];
+    char            status_msg[256];
 } WorkerResult;
 
 /* ---------------- Global UI & App State ---------------- */
