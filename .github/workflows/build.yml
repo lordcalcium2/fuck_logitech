@@ -1,0 +1,29 @@
+name: Build & Test
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 cross-compiler
+        run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64 mingw-w64-x86-64-dev
+
+      - name: Run protocol & flash format unit tests
+        run: make test
+
+      - name: Build Windows g502dpi.exe
+        run: make win
+
+      - name: Upload g502dpi.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: g502dpi-windows-x64
+          path: build/g502dpi.exe

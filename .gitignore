@@ -1,0 +1,5 @@
+build/
+*.o
+*.exe
+g502dpi.ini
+g502dpi.ini.tmp
